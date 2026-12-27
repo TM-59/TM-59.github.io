@@ -1,0 +1,29 @@
+name: ci
+
+on:
+  pull_request:
+    paths:
+      - "build.py"
+      - "exhibits.json"
+      - "locales/**"
+      - "src/**"
+      - "docs/**"
+      - "tests/**"
+      - ".github/workflows/ci.yml"
+
+concurrency:
+  group: ci-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: make test
