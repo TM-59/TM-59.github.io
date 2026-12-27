@@ -1,0 +1,6 @@
+node_modules/
+__pycache__/
+test-results/
+.env
+*.pem
+*.key

@@ -1,0 +1,19 @@
+{
+  "exhibits": [
+    {
+      "id": "quantum-hopper",
+      "repository": "https://github.com/TM-59/quantum-hopper",
+      "shot": "slits"
+    },
+    {
+      "id": "gravity-well",
+      "repository": "https://github.com/TM-59/gravity-well",
+      "shot": "transfer"
+    },
+    {
+      "id": "field-ripple",
+      "repository": "https://github.com/TM-59/field-ripple",
+      "shot": "collide"
+    }
+  ]
+}

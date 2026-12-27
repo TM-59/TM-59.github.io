@@ -1,0 +1,69 @@
+{
+  "lang": "en",
+  "home": "/",
+  "other_home": "/ja/",
+  "other_name": "日本語",
+  "other_lang": "ja",
+  "title": "Interactive physics simulations in the browser — TM-59",
+  "description": "Send a quantum wave through a wall, change a spacecraft's orbit, collide two kinks. Physics simulations written in C that run in your browser, each checked against theory.",
+  "h1": "Physics simulations you can push around",
+  "height": "Wall height",
+  "send": "Send the wave",
+  "loading": "Loading the solver…",
+  "failed": "The solver did not load. The three exhibits below still open.",
+  "through": "Got through",
+  "back": "Turned back",
+  "theory": "Theory says",
+  "canvas": "Probability of finding the particle at each position, with the wall in the middle",
+  "energy": "The dashed line is the wave's average energy. Set the wall above it: a ball would always bounce, this does not.",
+  "try": "Try this",
+  "check": "How well it matches theory",
+  "open": "Open the exhibit",
+  "exhibits": "Exhibits",
+  "about_h": "About",
+  "about": "Everything is computed on your device by the same C code as the terminal versions, compiled to WebAssembly. There is no sign-in, no tracking and no advertising. Sound starts only after you press something, and every exhibit has a mute button. Backgrounds and characters are generated illustrations; the curves and numbers come from the solvers.",
+  "more": "Other public work on GitHub",
+  "missing": "There is no page here.",
+  "back_home": "Go to the exhibits",
+  "exhibits_text": {
+    "quantum-hopper": {
+      "title": "Tunnelling and the double slit",
+      "field": "Quantum mechanics",
+      "about": "A wave packet meets a barrier it does not have the energy to cross, and part of it appears on the other side. Further down the page the same equation runs in two dimensions, through two slits.",
+      "try": [
+        "Raise the barrier and launch the packet. Find the height that lets half through.",
+        "In the third experiment, close one slit. The stripes disappear.",
+        "Press “Watch which slit”. They disappear again, with both slits open."
+      ],
+      "check": "With the slits 8.8 apart, the stripes are 28.7 apart on the far screen; the formula for a thin wall gives 29.6. The formula leaves out the thickness of the wall, which this one has.",
+      "alt": "A wave passing through two slits, and the bright and dark stripes it leaves on a far screen",
+      "source": "Source and theory handbook"
+    },
+    "gravity-well": {
+      "title": "Changing orbit",
+      "field": "Orbital mechanics",
+      "about": "Pointing a spacecraft somewhere does not send it there. A short burn changes the shape of its orbit, and gravity does the rest.",
+      "try": [
+        "Watch the two-burn Hohmann transfer from radius 1 to radius 2.",
+        "Take control and try to reach the outer ring yourself.",
+        "Open the Lagrange points and place a ship beside one of them."
+      ],
+      "check": "Over 60 time units, the quantity a coasting ship should conserve near two bodies (the Jacobi constant) drifts by at most 9.4 × 10⁻⁸ on three test orbits.",
+      "alt": "A spacecraft coasting along an ellipse from an inner orbit to an outer one around a star",
+      "source": "Source and theory handbook"
+    },
+    "field-ripple": {
+      "title": "Waves that pass through each other",
+      "field": "Field theory",
+      "about": "A kink is a twist in a field that travels without spreading and shortens as it speeds up, the way a relativistic particle does. Throw two of them at each other and both come out the other side.",
+      "try": [
+        "Collide a pair at half the speed of light and read how far ahead they come out.",
+        "Switch to “Breather”. The two never separate again.",
+        "In free observation, hold the force button and watch a single kink speed up and shrink."
+      ],
+      "check": "After a collision at half the speed of light, each kink is 1.20079 ahead of where it would have been alone. The exact formula gives 1.20057.",
+      "alt": "Two kinks in a field crossing, drawn as a map with position across and time down",
+      "source": "Source and theory handbook"
+    }
+  }
+}

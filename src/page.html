@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="$lang">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>$title</title>
+<meta name="description" content="$description">
+<link rel="canonical" href="$site$home">
+<link rel="alternate" hreflang="en" href="$site/">
+<link rel="alternate" hreflang="ja" href="$site/ja/">
+<link rel="alternate" hreflang="x-default" href="$site/">
+<meta property="og:title" content="$title">
+<meta property="og:description" content="$description">
+<meta property="og:type" content="website">
+<meta property="og:url" content="$site$home">
+<meta property="og:image" content="$site/shots/slits.jpg">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/site.css">
+<script type="module" src="/hero.mjs"></script>
+</head>
+<body>
+<header>
+<a class="brand" href="$home">TM-59</a>
+<nav><a href="$other_home" hreflang="$other_lang" lang="$other_lang">$other_name</a> <a href="https://github.com/TM-59">GitHub</a></nav>
+</header>
+<main>
+<h1>$h1</h1>
+<section class="demo" id="demo" data-failed="$failed">
+<canvas id="wave" width="1200" height="440" role="img" aria-label="$canvas"></canvas>
+<div class="controls">
+<label for="wall">$height <output id="wall-value" for="wall"></output></label>
+<input id="wall" type="range" min="0" max="1.2" step="0.01" value="0.6" disabled>
+<button id="send" type="button" disabled>$send</button>
+<dl>
+<div class="through"><dt>$through</dt><dd id="through">–</dd></div>
+<div class="back"><dt>$back</dt><dd id="back">–</dd></div>
+<div><dt>$theory</dt><dd id="theory">–</dd></div>
+</dl>
+</div>
+<p id="note" data-ready="$energy">$loading</p>
+</section>
+<h2 id="exhibits">$exhibits</h2>
+$cards
+<section class="about">
+<h2>$about_h</h2>
+<p>$about</p>
+<p><a href="https://github.com/TM-59?tab=repositories&amp;type=public">$more</a></p>
+</section>
+</main>
+</body>
+</html>
