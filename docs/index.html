@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interactive physics simulations in the browser — TM-59</title>
+<meta name="description" content="Send a quantum wave through a wall, change a spacecraft&#x27;s orbit, collide two kinks. Physics simulations written in C that run in your browser, each checked against theory.">
+<link rel="canonical" href="https://tm-59.github.io/">
+<link rel="alternate" hreflang="en" href="https://tm-59.github.io/">
+<link rel="alternate" hreflang="ja" href="https://tm-59.github.io/ja/">
+<link rel="alternate" hreflang="x-default" href="https://tm-59.github.io/">
+<meta property="og:title" content="Interactive physics simulations in the browser — TM-59">
+<meta property="og:description" content="Send a quantum wave through a wall, change a spacecraft&#x27;s orbit, collide two kinks. Physics simulations written in C that run in your browser, each checked against theory.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tm-59.github.io/">
+<meta property="og:image" content="https://tm-59.github.io/shots/slits.jpg">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/site.css">
+<script type="module" src="/hero.mjs"></script>
+</head>
+<body>
+<header>
+<a class="brand" href="/">TM-59</a>
+<nav><a href="/ja/" hreflang="ja" lang="ja">日本語</a> <a href="https://github.com/TM-59">GitHub</a></nav>
+</header>
+<main>
+<h1>Physics simulations you can push around</h1>
+<section class="demo" id="demo" data-failed="The solver did not load. The three exhibits below still open.">
+<canvas id="wave" width="1200" height="440" role="img" aria-label="Probability of finding the particle at each position, with the wall in the middle"></canvas>
+<div class="controls">
+<label for="wall">Wall height <output id="wall-value" for="wall"></output></label>
+<input id="wall" type="range" min="0" max="1.2" step="0.01" value="0.6" disabled>
+<button id="send" type="button" disabled>Send the wave</button>
+<dl>
+<div class="through"><dt>Got through</dt><dd id="through">–</dd></div>
+<div class="back"><dt>Turned back</dt><dd id="back">–</dd></div>
+<div><dt>Theory says</dt><dd id="theory">–</dd></div>
+</dl>
+</div>
+<p id="note" data-ready="The dashed line is the wave&#x27;s average energy. Set the wall above it: a ball would always bounce, this does not.">Loading the solver…</p>
+</section>
+<h2 id="exhibits">Exhibits</h2>
+<article id="quantum-hopper">
+<a class="shot" href="/play/quantum-hopper/" tabindex="-1"><img src="/shots/slits.jpg" width="1200" height="750" alt="A wave passing through two slits, and the bright and dark stripes it leaves on a far screen" loading="lazy"></a>
+<div>
+<p class="field">Quantum mechanics</p>
+<h3>Tunnelling and the double slit</h3>
+<p>A wave packet meets a barrier it does not have the energy to cross, and part of it appears on the other side. Further down the page the same equation runs in two dimensions, through two slits.</p>
+<h4>Try this</h4>
+<ol>
+<li>Raise the barrier and launch the packet. Find the height that lets half through.</li>
+<li>In the third experiment, close one slit. The stripes disappear.</li>
+<li>Press “Watch which slit”. They disappear again, with both slits open.</li>
+</ol>
+<h4>How well it matches theory</h4>
+<p>With the slits 8.8 apart, the stripes are 28.7 apart on the far screen; the formula for a thin wall gives 29.6. The formula leaves out the thickness of the wall, which this one has.</p>
+<p class="go"><a class="button" href="/play/quantum-hopper/">Open the exhibit</a> <a href="https://github.com/TM-59/quantum-hopper">Source and theory handbook</a></p>
+</div>
+</article>
+
+<article id="gravity-well">
+<a class="shot" href="/play/gravity-well/" tabindex="-1"><img src="/shots/transfer.jpg" width="1200" height="750" alt="A spacecraft coasting along an ellipse from an inner orbit to an outer one around a star" loading="lazy"></a>
+<div>
+<p class="field">Orbital mechanics</p>
+<h3>Changing orbit</h3>
+<p>Pointing a spacecraft somewhere does not send it there. A short burn changes the shape of its orbit, and gravity does the rest.</p>
+<h4>Try this</h4>
+<ol>
+<li>Watch the two-burn Hohmann transfer from radius 1 to radius 2.</li>
+<li>Take control and try to reach the outer ring yourself.</li>
+<li>Open the Lagrange points and place a ship beside one of them.</li>
+</ol>
+<h4>How well it matches theory</h4>
+<p>Over 60 time units, the quantity a coasting ship should conserve near two bodies (the Jacobi constant) drifts by at most 9.4 × 10⁻⁸ on three test orbits.</p>
+<p class="go"><a class="button" href="/play/gravity-well/">Open the exhibit</a> <a href="https://github.com/TM-59/gravity-well">Source and theory handbook</a></p>
+</div>
+</article>
+
+<article id="field-ripple">
+<a class="shot" href="/play/field-ripple/" tabindex="-1"><img src="/shots/collide.jpg" width="1200" height="750" alt="Two kinks in a field crossing, drawn as a map with position across and time down" loading="lazy"></a>
+<div>
+<p class="field">Field theory</p>
+<h3>Waves that pass through each other</h3>
+<p>A kink is a twist in a field that travels without spreading and shortens as it speeds up, the way a relativistic particle does. Throw two of them at each other and both come out the other side.</p>
+<h4>Try this</h4>
+<ol>
+<li>Collide a pair at half the speed of light and read how far ahead they come out.</li>
+<li>Switch to “Breather”. The two never separate again.</li>
+<li>In free observation, hold the force button and watch a single kink speed up and shrink.</li>
+</ol>
+<h4>How well it matches theory</h4>
+<p>After a collision at half the speed of light, each kink is 1.20079 ahead of where it would have been alone. The exact formula gives 1.20057.</p>
+<p class="go"><a class="button" href="/play/field-ripple/">Open the exhibit</a> <a href="https://github.com/TM-59/field-ripple">Source and theory handbook</a></p>
+</div>
+</article>
+
+<section class="about">
+<h2>About</h2>
+<p>Everything is computed on your device by the same C code as the terminal versions, compiled to WebAssembly. There is no sign-in, no tracking and no advertising. Sound starts only after you press something, and every exhibit has a mute button. Backgrounds and characters are generated illustrations; the curves and numbers come from the solvers.</p>
+<p><a href="https://github.com/TM-59?tab=repositories&amp;type=public">Other public work on GitHub</a></p>
+</section>
+</main>
+</body>
+</html>

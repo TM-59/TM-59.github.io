@@ -1,0 +1,85 @@
+:root {
+  color-scheme: light dark;
+  --ground: #f2f5f6;
+  --ink: #12202a;
+  --soft: #485a66;
+  --rule: #c5d0d6;
+  --link: #005b94;
+  --button: #005b94;
+  --button-ink: #ffffff;
+  --panel: #0e1f2b;
+  --panel-ink: #edf4f7;
+  --panel-soft: #b3c4cf;
+  --through: #6cc3f5;
+  --back: #f0a34a;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ground: #0a151d;
+    --ink: #e8eff3;
+    --soft: #abbcc7;
+    --rule: #2b3e4b;
+    --link: #82cbf7;
+    --button: #82cbf7;
+    --button-ink: #0a151d;
+    --panel: #102533;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--ink);
+  font: 1.0625rem/1.65 system-ui, "Hiragino Sans", "Noto Sans JP", "Yu Gothic UI", sans-serif;
+}
+header, main { max-width: 72rem; margin: 0 auto; padding: 0 1.25rem; }
+header { display: flex; justify-content: space-between; align-items: center; padding-block: 0.75rem; }
+nav { display: flex; gap: 0.5rem; }
+header a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 0.5rem; }
+.brand { margin-left: -0.5rem; font-weight: 700; color: inherit; text-decoration: none; }
+a { color: var(--link); text-underline-offset: 0.2em; }
+:focus-visible { outline: 3px solid var(--back); outline-offset: 3px; }
+h1, h2, h3 { line-height: 1.2; text-wrap: balance; word-break: auto-phrase; }
+h1 { margin: 1.5rem 0 1.5rem; font-size: clamp(2rem, 5.2vw, 3.5rem); letter-spacing: -0.02em; }
+h1:lang(ja) { font-size: clamp(1.5rem, 4.4vw, 3rem); }
+h2 { margin: 4rem 0 0; font-size: 1.75rem; }
+h3 { margin: 0 0 0.75rem; font-size: 1.625rem; }
+h4 { margin: 1.25rem 0 0.25rem; font-size: 1rem; }
+.demo { background: var(--panel); color: var(--panel-ink); border-radius: 12px; overflow: hidden; }
+.demo canvas { display: block; width: 100%; height: clamp(220px, 27vw, 340px); }
+.controls { display: grid; grid-template-columns: minmax(12rem, 1.3fr) auto 2fr; gap: 0.25rem 1.5rem; align-items: center; padding: 1rem 1.25rem 0; }
+.controls label { display: flex; justify-content: space-between; font-weight: 600; }
+.controls input { grid-row: 2; width: 100%; height: 44px; margin: 0; accent-color: var(--through); }
+button, .button {
+  display: inline-flex; align-items: center; min-height: 48px; padding: 0 1.25rem; border: 0; border-radius: 8px;
+  background: var(--button); color: var(--button-ink); font: inherit; font-weight: 700; text-decoration: none; cursor: pointer;
+}
+.demo button { grid-row: 2; background: var(--through); color: #0a151d; }
+.demo button:disabled { opacity: 0.5; cursor: default; }
+.demo dl { grid-row: 1 / 3; grid-column: 3; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 0; }
+.demo dt { color: var(--panel-soft); font-size: 0.9375rem; }
+.demo dd { margin: 0; font-size: 1.625rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.through dd { color: var(--through); }
+.back dd { color: var(--back); }
+#note { margin: 0.75rem 1.25rem 1.25rem; color: var(--panel-soft); max-width: 46rem; }
+article { display: grid; grid-template-columns: 1.15fr 1fr; gap: 2.5rem; align-items: start; padding: 2.5rem 0; border-bottom: 1px solid var(--rule); }
+.shot { position: sticky; top: 1.25rem; }
+.shot img { display: block; width: 100%; height: auto; aspect-ratio: 8 / 5; object-fit: contain; border-radius: 10px; background: #0d1626; }
+article p { margin: 0 0 0.75rem; }
+ol { margin: 0; padding-left: 1.4rem; }
+li { margin: 0.25rem 0; }
+.field { color: var(--soft); font-weight: 600; }
+.go { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; margin-top: 1.5rem; }
+.go a:not(.button) { display: inline-flex; align-items: center; min-height: 44px; }
+.about { max-width: 46rem; padding-bottom: 4rem; }
+.about h2 { margin-top: 3rem; }
+.missing { padding-block: 4rem; }
+@media (max-width: 52rem) {
+  .shot { position: static; }
+  article { grid-template-columns: 1fr; gap: 1.25rem; }
+  .controls { grid-template-columns: 1fr; }
+  .controls input, .demo button, .demo dl { grid-row: auto; grid-column: auto; }
+  .demo button { justify-content: center; margin-bottom: 0.75rem; }
+  .demo dl { gap: 0.5rem; }
+  .demo dd { font-size: 1.375rem; }
+}

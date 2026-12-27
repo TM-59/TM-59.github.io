@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ブラウザで動かす物理シミュレーション — TM-59</title>
+<meta name="description" content="量子の波を壁に通す、宇宙船の軌道を変える、2つのキンクをぶつける。Cで書いた物理シミュレーションをブラウザで動かし、理論の値と見比べられます。">
+<link rel="canonical" href="https://tm-59.github.io/ja/">
+<link rel="alternate" hreflang="en" href="https://tm-59.github.io/">
+<link rel="alternate" hreflang="ja" href="https://tm-59.github.io/ja/">
+<link rel="alternate" hreflang="x-default" href="https://tm-59.github.io/">
+<meta property="og:title" content="ブラウザで動かす物理シミュレーション — TM-59">
+<meta property="og:description" content="量子の波を壁に通す、宇宙船の軌道を変える、2つのキンクをぶつける。Cで書いた物理シミュレーションをブラウザで動かし、理論の値と見比べられます。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tm-59.github.io/ja/">
+<meta property="og:image" content="https://tm-59.github.io/shots/slits.jpg">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/site.css">
+<script type="module" src="/hero.mjs"></script>
+</head>
+<body>
+<header>
+<a class="brand" href="/ja/">TM-59</a>
+<nav><a href="/" hreflang="en" lang="en">English</a> <a href="https://github.com/TM-59">GitHub</a></nav>
+</header>
+<main>
+<h1>動かせる物理シミュレーション</h1>
+<section class="demo" id="demo" data-failed="計算を読み込めませんでした。下の3つの展示は開けます。">
+<canvas id="wave" width="1200" height="440" role="img" aria-label="粒子が見つかる確率を位置ごとに描いた図。中央に壁がある"></canvas>
+<div class="controls">
+<label for="wall">壁の高さ <output id="wall-value" for="wall"></output></label>
+<input id="wall" type="range" min="0" max="1.2" step="0.01" value="0.6" disabled>
+<button id="send" type="button" disabled>波を送る</button>
+<dl>
+<div class="through"><dt>通り抜けた</dt><dd id="through">–</dd></div>
+<div class="back"><dt>はね返った</dt><dd id="back">–</dd></div>
+<div><dt>理論の値</dt><dd id="theory">–</dd></div>
+</dl>
+</div>
+<p id="note" data-ready="破線は波の平均のエネルギーです。壁をそれより高くしてみてください。ボールなら必ずはね返りますが、波は一部が抜けます。">計算の準備をしています…</p>
+</section>
+<h2 id="exhibits">展示</h2>
+<article id="quantum-hopper">
+<a class="shot" href="/play/quantum-hopper/?lang=ja" tabindex="-1"><img src="/shots/slits.jpg" width="1200" height="750" alt="2つのすき間を通る波と、遠くの画面に残る明暗の縞" loading="lazy"></a>
+<div>
+<p class="field">量子力学</p>
+<h3>トンネル効果と二重スリット</h3>
+<p>波の束が、越えるにはエネルギーの足りない壁にぶつかり、一部が向こう側に現れます。頁の下では、同じ方程式を2次元で解き、2つのすき間を通します。</p>
+<h4>試すこと</h4>
+<ol>
+<li>壁の高さを変えて波を送り、ちょうど半分が抜ける高さを探す</li>
+<li>3つ目の実験で片方のすき間を閉じる。縞が消える</li>
+<li>「どちらを通ったか見張る」を押す。両方開いていても縞が消える</li>
+</ol>
+<h4>理論とどれだけ合うか</h4>
+<p>すき間の間隔が8.8のとき、遠くの画面の縞の間隔は28.7です。薄い壁の公式では29.6になります。この公式は壁の厚みを考えていませんが、ここの壁には厚みがあります。</p>
+<p class="go"><a class="button" href="/play/quantum-hopper/?lang=ja">展示を開く</a> <a href="https://github.com/TM-59/quantum-hopper">ソースと理論の手引き(英語)</a></p>
+</div>
+</article>
+
+<article id="gravity-well">
+<a class="shot" href="/play/gravity-well/?lang=ja" tabindex="-1"><img src="/shots/transfer.jpg" width="1200" height="750" alt="星のまわりの内側の軌道から外側の軌道へ、楕円に沿って移る宇宙船" loading="lazy"></a>
+<div>
+<p class="field">軌道力学</p>
+<h3>軌道を乗り換える</h3>
+<p>宇宙船は、機首を向けた方へは進みません。短い噴射で軌道の形が変わり、あとは重力が運びます。</p>
+<h4>試すこと</h4>
+<ol>
+<li>2回の噴射で半径1から半径2へ移る、ホーマン遷移を見る</li>
+<li>自分で操縦して、外側の輪に乗せてみる</li>
+<li>ラグランジュ点を開き、そのそばに船を置く</li>
+</ol>
+<h4>理論とどれだけ合うか</h4>
+<p>2つの天体のそばを惰性で飛ぶ船には、変わらないはずの量(ヤコビ定数)があります。3つの軌道を60時間単位ずつ計算して、ずれは最大で9.4×10⁻⁸でした。</p>
+<p class="go"><a class="button" href="/play/gravity-well/?lang=ja">展示を開く</a> <a href="https://github.com/TM-59/gravity-well">ソースと理論の手引き(英語)</a></p>
+</div>
+</article>
+
+<article id="field-ripple">
+<a class="shot" href="/play/field-ripple/?lang=ja" tabindex="-1"><img src="/shots/collide.jpg" width="1200" height="750" alt="場の中ですれ違う2つのキンク。横が位置、縦が時間の図" loading="lazy"></a>
+<div>
+<p class="field">場の理論</p>
+<h3>すり抜ける波</h3>
+<p>キンクは、場にできたねじれです。広がらずに進み、速くなるほど縮みます。相対論の粒子と同じふるまいです。2つをぶつけると、どちらも反対側へ抜けます。</p>
+<h4>試すこと</h4>
+<ol>
+<li>光速の半分で2つをぶつけ、どれだけ先に出るかを読む</li>
+<li>「ブリーザー」に切り替える。2つは二度と離れない</li>
+<li>「自由観測」で力のボタンを押し続け、1つのキンクが速くなって縮むのを見る</li>
+</ol>
+<h4>理論とどれだけ合うか</h4>
+<p>光速の半分でぶつけると、それぞれが1つだけで進んだ場合より1.20079だけ先へ出ます。厳密な式では1.20057です。</p>
+<p class="go"><a class="button" href="/play/field-ripple/?lang=ja">展示を開く</a> <a href="https://github.com/TM-59/field-ripple">ソースと理論の手引き(英語)</a></p>
+</div>
+</article>
+
+<section class="about">
+<h2>この場所について</h2>
+<p>計算はすべて手元の端末で行います。端末の画面で動く版と同じCのコードを、WebAssemblyに変換しています。ログイン・追跡・広告はありません。音は何か押すまで鳴らず、どの展示にも消音のボタンがあります。背景と登場するキャラクターは生成した絵で、曲線と数値は計算の結果です。</p>
+<p><a href="https://github.com/TM-59?tab=repositories&amp;type=public">GitHubにあるほかの公開作品(英語)</a></p>
+</section>
+</main>
+</body>
+</html>

@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#151a33">
+  <title>Quantum Wave Hopper — a tunnelling observatory</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="./" aria-label="Quantum Wave Hopper home"><span class="brandmark" aria-hidden="true">ψ</span> QUANTUM <strong>WAVE HOPPER</strong></a>
+  <span class="eyebrow" data-i18n="eyebrow">A TUNNELLING OBSERVATORY</span>
+  <span class="top-actions"><button id="lang" type="button" lang="ja" aria-label="Switch the story to Japanese">日本語</button><a class="about-link" href="#field-notes"><span data-i18n="about">How it works</span> <span aria-hidden="true">↘</span></a><button type="button" id="mute" aria-pressed="false" aria-label="Mute music" title="Music on · M mutes">♪</button></span>
+</header>
+<main>
+  <section class="intro">
+    <div><p class="eyebrow" data-i18n="barrier">01 / THE BARRIER</p><h1><span data-i18n="h1a">Send a wave.</span><br><em data-i18n="h1b">Let half of it through.</em></h1></div>
+    <div class="guide">
+      <img id="guide-portrait" src="art/hopper-sprite.png" alt="Hop, the observatory's small robot guide" width="96" height="96">
+      <div><p><strong>Hop</strong> <span data-i18n="hop">keeps the observatory. A wave packet cannot be split by hand — only by the barrier you build. Tune its place and height, then launch.</span></p>
+        <button type="button" id="howto-open" class="howto-open"><span aria-hidden="true">?</span> <span data-i18n="howto">How to play</span></button></div>
+    </div>
+  </section>
+  <div class="layout">
+    <section class="panel" aria-label="Wave observation">
+      <div class="view-heading"><span><i class="live-dot" aria-hidden="true"></i> <span id="mode-name">MANUAL BARRIER</span></span><span id="clock">t = 0.0</span></div>
+      <div class="scene" id="scene-box">
+        <canvas id="scene" width="1080" height="470" role="img" aria-label="Probability density of the wave packet against position, with the barrier drawn as a band."></canvas>
+        <div class="scene-label"><span id="status" role="status">Loading the wave solver…</span><small data-i18n="backdrop">Painted backdrop and Hop are decoration · curves are the computed density</small></div>
+        <div id="goal" hidden data-i18n="goal">Half through — within ±2 %</div>
+        <div id="banner" role="status" hidden></div>
+        <div id="reach" class="reach" hidden aria-hidden="true"><div id="reach-rain" class="reach-rain"></div><b id="reach-big" class="reach-big"></b><span id="reach-sub" class="reach-sub"></span></div>
+        <div id="meter" hidden aria-hidden="true">
+          <div id="meter-nights"><i class="meter-pip"></i><i class="meter-pip"></i><i class="meter-pip"></i><i class="meter-pip"></i><i class="meter-pip"></i></div>
+          <div class="meter-row"><span class="meter-icon battery"></span><span class="meter-track"><i id="meter-power" class="meter-fill power"></i></span><span class="meter-icon clock"></span><strong id="meter-hours">0.00</strong><small id="meter-h">h</small></div>
+          <div class="meter-row"><span class="meter-icon band"></span><span class="meter-track share"><i id="meter-band" class="meter-band"></i><b id="meter-share" hidden></b></span><strong id="meter-pool">—</strong></div>
+        </div>
+        <div id="coach" class="coach" hidden role="status"><span class="coach-finger" aria-hidden="true">☝</span><p id="coach-text" class="coach-text"></p><span id="coach-count" class="coach-count"></span><button id="coach-skip" class="coach-skip" type="button">Skip</button></div>
+        <section id="story-scene" aria-live="polite" hidden><p class="eyebrow" id="story-night"></p><h2 id="story-title">The Far Side</h2><div id="story-text"></div><div id="story-options"></div></section>
+      </div>
+      <section class="legend" aria-label="Legend">
+        <span><i class="key reflected"></i> <span data-i18n="key-reflected">reflected |ψ|² (x &lt; barrier)</span></span>
+        <span><i class="key transmitted"></i> <span data-i18n="key-transmitted">transmitted |ψ|² (x &gt; barrier)</span></span>
+        <span><i class="key real"></i> Re ψ</span>
+        <span><i class="key barrier"></i> <span data-i18n="key-barrier">barrier V (right axis)</span></span>
+        <span><i class="key energy"></i> <span data-i18n="key-energy">mean energy ⟨E⟩</span></span>
+      </section>
+      <section class="telemetry" aria-label="Measured probabilities">
+        <div><span><i class="key transmitted"></i> <span data-i18n="tm-tr">TRANSMITTED</span></span><strong id="tr">—</strong><small>%</small></div>
+        <div><span><i class="key reflected"></i> <span data-i18n="tm-re">REFLECTED</span></span><strong id="re">—</strong><small>%</small></div>
+        <div><span><i class="dash-key"></i> <span data-i18n="tm-th">THEORY T</span></span><strong id="th">—</strong><small>%</small></div>
+        <div><span data-i18n="tm-norm">NORM ∫|ψ|²</span><strong id="norm">—</strong><small>1</small></div>
+      </section>
+      <section id="story-data" class="story-data" aria-label="The night's readouts" hidden>
+        <div><span class="sd-label"><i class="meter-icon battery" aria-hidden="true"></i><b id="l-battery">BATTERY</b></span><strong id="s-power">—</strong><small id="u-power">shots</small><i class="bar"><b id="power-bar"></b></i></div>
+        <div><span class="sd-label"><i class="meter-icon clock" aria-hidden="true"></i><b id="l-hours">HOURS</b></span><strong id="s-hours">—</strong><small id="u-hours">h</small></div>
+        <div><span class="sd-label"><i class="meter-icon fail" aria-hidden="true"></i><b id="l-failures">FAILURES</b></span><strong id="s-failures">—</strong></div>
+        <div><span class="sd-label"><i class="meter-icon band" aria-hidden="true"></i><b id="l-band">TONIGHT’S BAND</b></span><strong id="s-band" class="small-strong">—</strong></div>
+        <div><span class="sd-label"><i class="meter-icon shot" aria-hidden="true"></i><b id="l-last">LAST SHOT</b></span><strong id="s-last" class="small-strong">—</strong></div>
+        <div><span class="sd-label"><i class="meter-icon pool" aria-hidden="true"></i><b id="l-pool">AT THIS SETTING</b></span><strong id="s-pool" class="small-strong">—</strong></div>
+        <p id="s-notes"></p>
+      </section>
+    </section>
+    <aside class="control-panel" aria-label="Barrier controls">
+      <p class="eyebrow" data-i18n="your-barrier">YOUR BARRIER</p><h2><span data-i18n="place">Place it.</span><br><span data-i18n="raise">Raise it.</span></h2>
+      <label for="height"><span data-i18n="height">Barrier height V</span> <output id="height-value" for="height">0.60</output></label>
+      <input id="height" type="range" min="0" max="1.5" step="0.05" value="0.6">
+      <div class="range-ends"><span>0</span><span data-i18n="packet-e">packet ⟨E⟩ ≈ 0.50</span><span>1.5</span></div>
+      <div class="adjust"><button type="button" data-height="-0.05" aria-label="Lower the barrier">− <kbd>S</kbd></button><button type="button" data-height="0.05" aria-label="Raise the barrier">+ <kbd>W</kbd></button></div>
+      <label for="left"><span data-i18n="position">Barrier position x</span> <output id="left-value" for="left">0</output></label>
+      <input id="left" type="range" min="-40" max="60" step="2" value="0">
+      <div class="range-ends"><span>−40</span><span><kbd>A</kbd> / <kbd>D</kbd></span><span>60</span></div>
+      <p class="control-note" data-i18n="control-note">Width is fixed at 2. Units: ħ = m = 1. Moving the barrier after the packet has passed changes nothing that already happened.</p>
+      <button type="button" id="launch" class="primary" disabled><span id="launch-label">Launch the packet</span> <span aria-hidden="true">→</span></button>
+      <button type="button" id="seal" class="primary seal" hidden><span id="seal-label">Seal this setting</span> <kbd>E</kbd></button>
+      <div class="secondary-actions"><button type="button" id="pause" disabled>Pause</button><span><kbd>Space</kbd> <span data-i18n="k-launch">launch</span> · <kbd>P</kbd> <span data-i18n="k-pause">pause</span></span></div>
+      <div class="experiment"><p class="eyebrow" data-i18n="watch">OR WATCH AN EXPERIMENT</p>
+        <button type="button" id="standard" disabled><span data-i18n="standard">Standard barrier V = 0.6</span> <span aria-hidden="true">→</span></button>
+        <button type="button" id="half" disabled><span data-i18n="half">Exactly half (theory)</span> <span aria-hidden="true">→</span></button>
+        <p class="eyebrow" id="story-eyebrow">OR PLAY THE STORY</p>
+        <button type="button" id="story" disabled><span id="story-label">Play The Far Side</span> <span aria-hidden="true">→</span></button>
+        <p id="story-note" class="story-note">Five nights on the ridge before the power line is cut.</p>
+        <p id="experiment-note">Your barrier, your packet. Launch it and read the split on the right of the barrier.</p></div>
+    </aside>
+  </div>
+  <section class="analysis" aria-label="Transmission over time">
+    <div class="chart-panel"><div class="chart-heading"><h2 id="chart-title">How much has tunnelled</h2><span id="chart-key"><i class="line-key"></i> P(x &gt; barrier) · <i class="dash-key"></i> <span data-i18n="theory-t">theory T</span></span></div>
+      <canvas id="plot" width="1080" height="230" role="img" aria-label="Transmitted probability in percent against time"></canvas>
+      <p id="plot-note">Time in units of ħ/E · the dashed line is the exact barrier formula averaged over the packet's momenta</p></div>
+  </section>
+  <section id="two-barriers" class="resonance" aria-label="Two barriers: resonant tunnelling">
+    <div class="rs-intro"><p class="eyebrow" data-i18n="two">02 / TWO BARRIERS</p><h2><span data-i18n="rs-h">Two walls can be</span> <em data-i18n="rs-h-em">clearer than one.</em></h2>
+      <p data-i18n="rs-intro">Two barriers of height V = 1 and width 1, four apart. At a few energies the wave runs back and forth between them in step and the pair lets the whole wave through; between those energies the pair is darker than either wall alone. Choose an energy and send a packet, or put a wave between the walls and time its escape.</p></div>
+    <div class="layout">
+      <section class="panel" aria-label="Two-barrier observation">
+        <div class="view-heading"><span><i class="live-dot" aria-hidden="true"></i> <span id="rs-mode">PACKET AT ONE ENERGY</span></span><span id="rs-clock">t = 0.0</span></div>
+        <div class="rs-views" id="rs-views">
+          <canvas id="rs-scene" role="img" aria-label="Probability density of the packet against position from -200 to 200, with the two barriers."></canvas>
+          <canvas id="rs-zoom" role="img" aria-label="Close-up of the two barriers: the density between them, the packet energy and the two resonance energies."></canvas>
+          <div id="rs-reach" class="reach" hidden aria-hidden="true"><div id="rs-reach-rain" class="reach-rain"></div><b id="rs-reach-big" class="reach-big"></b><span id="rs-reach-sub" class="reach-sub"></span></div>
+          <div id="rs-coach" class="coach coach-lab" hidden role="status"><span class="coach-finger" aria-hidden="true">☝</span><p id="rs-coach-text" class="coach-text"></p><span id="rs-coach-count" class="coach-count"></span><button id="rs-coach-skip" class="coach-skip" type="button">Skip</button></div>
+        </div>
+        <section class="legend" aria-label="Legend of the two-barrier experiment">
+          <span><i class="key reflected"></i> <span data-i18n="rs-k-before">before the pair (x &lt; 0)</span></span>
+          <span><i class="key well"></i> <span data-i18n="rs-k-well">between the barriers (1 ≤ x &lt; 5)</span></span>
+          <span><i class="key transmitted"></i> <span data-i18n="rs-k-beyond">beyond the pair (x ≥ 6)</span></span>
+          <span><i class="key barrier"></i> <span data-i18n="rs-k-barriers">barriers V = 1</span></span>
+          <span><i class="key energy"></i> <span data-i18n="rs-k-energy">packet energy E</span></span>
+          <span><i class="key level"></i> <span data-i18n="rs-k-levels">resonance energies E₁, E₂</span></span>
+        </section>
+        <section class="telemetry" aria-label="Two-barrier readouts">
+          <div><span><i class="key transmitted"></i> <span data-i18n="rs-t-tr">THROUGH</span></span><strong id="rs-tr">—</strong><small>%</small></div>
+          <div><span><i class="key well"></i> <span data-i18n="rs-t-well">BETWEEN THE WALLS</span></span><strong id="rs-well">—</strong><small>%</small></div>
+          <div><span><i class="dash-key"></i> <span data-i18n="rs-t-th">THEORY, THIS PACKET</span></span><strong id="rs-th">—</strong><small>%</small></div>
+          <div><span><i class="line-key"></i> <span data-i18n="rs-t-plane">PLANE WAVE T(E)</span></span><strong id="rs-plane">—</strong><small>%</small></div>
+        </section>
+      </section>
+      <aside class="control-panel" aria-label="Energy controls">
+        <p class="eyebrow" data-i18n="rs-your">YOUR ENERGY</p><h2><span data-i18n="rs-find">Find the</span><br><span data-i18n="rs-door">open door.</span></h2>
+        <label for="rs-energy"><span data-i18n="rs-energy">Packet energy E</span> <output id="rs-energy-value" for="rs-energy">0.300</output></label>
+        <input id="rs-energy" type="range" min="0.05" max="0.75" step="0.005" value="0.3" disabled>
+        <div class="range-ends"><span>0.05</span><span data-i18n="rs-top">barrier top V = 1</span><span>0.75</span></div>
+        <button type="button" id="rs-send" class="primary" disabled><span data-i18n="rs-send">Send a packet at E</span> <span aria-hidden="true">→</span></button>
+        <div class="secondary-actions"><button type="button" id="rs-pause" disabled>Hold the run</button><span data-i18n="rs-dims">width 1 · gap 4 · σ = 20</span></div>
+        <div class="experiment"><p class="eyebrow" data-i18n="rs-tune">OR TUNE TO A RESONANCE</p>
+          <button type="button" id="rs-e1" disabled><span id="rs-e1-label">Resonance 1</span> <span aria-hidden="true">→</span></button>
+          <button type="button" id="rs-e2" disabled><span id="rs-e2-label">Resonance 2</span> <span aria-hidden="true">→</span></button>
+          <button type="button" id="rs-release" disabled><span data-i18n="rs-release">Release a wave from the well</span> <span aria-hidden="true">→</span></button>
+          <p id="rs-note">The packet (σ = 20) holds a spread of energies; only the part inside the resonance line passes, so even on resonance about half gets through.</p></div>
+      </aside>
+    </div>
+    <div class="analysis rs-charts">
+      <div class="chart-panel"><div class="chart-heading"><h2 data-i18n="rs-curve-h">Transmission against energy</h2><span><i class="line-key"></i> <span data-i18n="rs-c-plane">plane wave T(E)</span> · <i class="dash-key"></i> <span data-i18n="rs-c-packet">this packet (σ = 20)</span> · <i class="dot-key"></i> <span data-i18n="rs-c-runs">your runs</span></span></div>
+        <canvas id="rs-curve" role="img" aria-label="Transmission of the pair against energy, with the two resonances marked"></canvas>
+        <p data-i18n="rs-curve-note">Transfer matrices in C · energy in units of ħ = m = 1 · Γ is the full width at half maximum, τ = ħ/Γ the lifetime</p></div>
+      <div class="chart-panel"><div class="chart-heading"><h2 id="rs-time-title" data-i18n="rs-time-h">Where the probability is, over time</h2><span id="rs-time-key"><i class="line-key well-line"></i> <span data-i18n="rs-tk-well">between the walls</span> · <i class="line-key"></i> <span data-i18n="rs-tk-beyond">beyond the pair</span> · <i class="dash-key"></i> <span data-i18n="rs-tk-theory">theory</span></span></div>
+        <canvas id="rs-time" role="img" aria-label="Probability between the barriers and beyond them against time, on a logarithmic scale"></canvas>
+        <p id="rs-time-note" data-i18n="rs-time-note">Logarithmic scale: a straight falling line is an exponential decay</p></div>
+    </div>
+  </section>
+  <section id="two-slits" class="slits" aria-label="Two slits: interference of one wave">
+    <div class="rs-intro"><p class="eyebrow" data-i18n="slits">03 / TWO SLITS</p><h2><span data-i18n="sl-h">One wave, two openings,</span> <em data-i18n="sl-h-em">stripes.</em></h2>
+      <p data-i18n="sl-intro">The same Schrödinger equation in two dimensions. A packet of wavelength λ meets a wall with two slits of width a, d apart. Each slit sends out its own wave; where the two arrive in step the screen is bright, where they arrive half a wavelength apart it is dark. Close one slit, or watch which slit the wave took, and the stripes go.</p></div>
+    <div class="layout">
+      <section class="panel" aria-label="Double-slit observation">
+        <div class="view-heading"><span><i class="live-dot" aria-hidden="true"></i> <span id="sl-mode">BOTH SLITS OPEN</span></span><span id="sl-clock">t = 0.0</span></div>
+        <div class="sl-views" id="sl-views">
+          <canvas id="sl-wave" role="img" aria-label="The wave in two dimensions: brightness is the probability density, colour the phase; the wall with two slits is drawn in beige."></canvas>
+          <canvas id="sl-screen" role="img" aria-label="Intensity on a screen 100 away, measured from the wave, with the Fraunhofer prediction."></canvas>
+          <div id="sl-reach" class="reach" hidden aria-hidden="true"><div id="sl-reach-rain" class="reach-rain"></div><b id="sl-reach-big" class="reach-big"></b><span id="sl-reach-sub" class="reach-sub"></span></div>
+          <div id="sl-coach" class="coach coach-lab" hidden role="status"><span class="coach-finger" aria-hidden="true">☝</span><p id="sl-coach-text" class="coach-text"></p><span id="sl-coach-count" class="coach-count"></span><button id="sl-coach-skip" class="coach-skip" type="button">Skip</button></div>
+        </div>
+        <section class="legend" aria-label="Legend of the double-slit experiment">
+          <span><i class="key phase"></i> <span data-i18n="sl-k-phase">|ψ|² bright · colour = phase of ψ</span></span>
+          <span><i class="key barrier"></i> <span data-i18n="sl-k-wall">wall V = 60, 0.8 thick</span></span>
+          <span><i class="key transmitted"></i> <span data-i18n="sl-k-screen">screen, measured from the wave</span></span>
+          <span><i class="key fraunhofer"></i> <span data-i18n="sl-k-fraunhofer">Fraunhofer, slits lit by the packet</span></span>
+          <span><i class="key textbook"></i> <span data-i18n="sl-k-textbook">textbook cos² · sinc² (even light)</span></span>
+          <span><i class="key particle"></i> <span data-i18n="sl-k-particle">particles, one at a time</span></span>
+        </section>
+        <section class="telemetry" aria-label="Double-slit readouts">
+          <div><span data-i18n="sl-t-spacing">FRINGE SPACING</span><strong id="sl-spacing">—</strong><small><span data-i18n="sl-theory">theory</span> <b id="sl-spacing-theory">—</b></small></div>
+          <div><span data-i18n="sl-t-vis">VISIBILITY</span><strong id="sl-vis">—</strong><small>% · <span data-i18n="sl-theory2">theory</span> <b id="sl-vis-theory">—</b></small></div>
+          <div><span data-i18n="sl-t-through">THROUGH THE SLITS</span><strong id="sl-through">—</strong><small>%</small></div>
+          <div><span><i class="key particle"></i> <span data-i18n="sl-t-particles">PARTICLES</span></span><strong id="sl-count">0</strong><small data-i18n="sl-on-screen">on the screen</small></div>
+        </section>
+      </section>
+      <aside class="control-panel" aria-label="Double-slit controls">
+        <p class="eyebrow" data-i18n="sl-your">YOUR SLITS</p><h2><span data-i18n="sl-set">Set the gap.</span><br><span data-i18n="sl-count-h">Count the stripes.</span></h2>
+        <label for="sl-lambda"><span data-i18n="sl-lambda">Wavelength λ</span> <output id="sl-lambda-value" for="sl-lambda">2.5</output></label>
+        <input id="sl-lambda" type="range" min="2" max="4" step="0.1" value="2.5" disabled>
+        <div class="range-ends"><span>2.0</span><span>k = 2π/λ</span><span>4.0</span></div>
+        <label for="sl-sep"><span data-i18n="sl-sep">Slit separation d</span> <output id="sl-sep-value" for="sl-sep">8.8</output></label>
+        <input id="sl-sep" type="range" min="4" max="14" step="0.4" value="8.8" disabled>
+        <div class="range-ends"><span>4.0</span><span data-i18n="sl-centre">centre to centre</span><span>14.0</span></div>
+        <label for="sl-width"><span data-i18n="sl-width">Slit width a</span> <output id="sl-width-value" for="sl-width">2.2</output></label>
+        <input id="sl-width" type="range" min="1" max="3.8" step="0.4" value="2.2" disabled>
+        <div class="range-ends"><span>1.0</span><span data-i18n="sl-between">at least 1 of wall between</span><span>3.8</span></div>
+        <div id="sl-scramble-row" hidden>
+          <label for="sl-scramble"><span data-i18n="sl-scramble">Random phase on slit B, ±Φ</span> <output id="sl-scramble-value" for="sl-scramble">1.00 π</output></label>
+          <input id="sl-scramble" type="range" min="0" max="3.1416" step="0.0314" value="3.1416" disabled>
+          <div class="range-ends"><span>0</span><span data-i18n="sl-coherence">coherence sin Φ / Φ</span><span>π</span></div>
+        </div>
+        <button type="button" id="sl-send" class="primary" disabled><span data-i18n="sl-send">Send the wave</span> <span aria-hidden="true">→</span></button>
+        <div class="secondary-actions"><button type="button" id="sl-pause" disabled>Hold the run</button><span data-i18n="sl-grid">256 × 256 grid · Δx 0.2</span></div>
+        <div class="experiment"><p class="eyebrow" data-i18n="sl-occ">OPEN, CLOSE OR WATCH</p>
+          <button type="button" id="sl-both" disabled><span data-i18n="sl-both">Both slits open</span> <span aria-hidden="true">→</span></button>
+          <button type="button" id="sl-close-b" disabled><span data-i18n="sl-close-b">Close slit B</span> <span aria-hidden="true">→</span></button>
+          <button type="button" id="sl-close-a" disabled><span data-i18n="sl-close-a">Close slit A</span> <span aria-hidden="true">→</span></button>
+          <button type="button" id="sl-watch" disabled><span data-i18n="sl-watch">Watch which slit</span> <span aria-hidden="true">→</span></button>
+          <button type="button" id="sl-fire" disabled><span data-i18n="sl-fire">Fire particles again</span> <span aria-hidden="true">→</span></button>
+          <p id="sl-note">Bright fringes every λL/d on the screen.</p></div>
+      </aside>
+    </div>
+    <div class="analysis">
+      <div class="chart-panel"><div class="chart-heading"><h2 data-i18n="sl-p-h">Particles, one at a time</h2><span><i class="dot-key"></i> <span data-i18n="sl-p-dot">one detected particle</span> · <i class="line-key"></i> <span data-i18n="sl-p-line">the measured intensity, scaled to the count</span></span></div>
+        <canvas id="sl-particles" role="img" aria-label="Particles landing on the screen one at a time and their histogram against the measured intensity"></canvas>
+        <p data-i18n="sl-p-note">Each landing point is drawn from the measured intensity by Born's rule with a counter-based draw in C (seed, particle number); the spread across the strip is decoration</p></div>
+    </div>
+  </section>
+  <section id="field-notes" class="field-notes"><p class="eyebrow" data-i18n="notes">FIELD NOTES</p>
+    <div><h2 data-i18n="fn1-h">Below the top, still through.</h2><p data-i18n="fn1">The packet's mean energy (0.50) is below a barrier of 0.6, yet about a third of it comes out on the far side. Raise the barrier and the transmitted share falls quickly; lower it and most of the packet passes.</p></div>
+    <div><h3 data-i18n="fn2-h">The same solver as the terminal game</h3><p data-i18n="fn2">Crank–Nicolson on 3,900 points (Δx = 0.1, Δt = 0.05), solved in C and compiled to WebAssembly. JavaScript only draws and reads inputs. The painting and Hop are illustrations: Hop rests on the highest point of the density, which is not a measured particle position.</p></div>
+  </section>
+</main>
+<dialog id="howto" aria-labelledby="howto-title">
+  <div class="howto-head"><h2 id="howto-title" data-i18n="howto-title">How to play</h2><button type="button" id="howto-close" data-i18n="howto-close">Close</button></div>
+  <p class="howto-lead" data-i18n="howto-lead">Each walk-through again, step by step. Practise again shows its card once more; it never runs, dials or seals anything, and nothing is saved.</p>
+  <div id="howto-list"></div>
+</dialog>
+<footer><span>QUANTUM WAVE HOPPER <span class="muted" data-i18n="foot-solver">/ C11 Schrödinger solver</span></span><span data-i18n="foot">Probability is conserved. Patience is optional.</span></footer>
+<noscript>This observatory needs JavaScript and WebAssembly. The terminal version remains available from the repository.</noscript>
+<script type="module" src="app.mjs"></script>
+</body>
+</html>
