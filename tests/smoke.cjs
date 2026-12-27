@@ -1,4 +1,5 @@
-// Drive the built site in Chromium (and WebKit when it can start): node tests/smoke.cjs
+// Drive the built site in Chromium or BROWSER=webkit: node tests/smoke.cjs
+// BASE=https://tm-59.github.io checks the published site.
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
@@ -86,7 +87,7 @@ async function exhibit(browser, base, id, lang) {
 }
 
 (async () => {
-  const { server, base } = await serve();
+  const { server, base } = process.env.BASE ? { base: process.env.BASE } : await serve();
   const engine = process.env.BROWSER || 'chromium';
   const browser = await playwright[engine].launch();
   try {
@@ -99,6 +100,6 @@ async function exhibit(browser, base, id, lang) {
     console.log(`${engine}: pass`);
   } finally {
     await browser.close();
-    server.close();
+    server?.close();
   }
 })().catch((error) => { console.error(error); process.exit(1); });
